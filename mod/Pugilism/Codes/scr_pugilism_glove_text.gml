@@ -1,0 +1,23 @@
+function scr_pugilism_glove_text(argument0)
+{
+    // The middle text of a piece of gear's tooltip (self is the item): what gloves do for unarmed strikes. The fist weapons always say it; other gloves only to someone who knows Pugilism.
+    if (scr_weapon_array_get_simple("Slot", ds_map_find_value(data, "idName"), "") != "Arms")
+        return argument0;
+    var _own = scr_pugilism_fist_item(ds_map_find_value(data, "idName"));
+    if (_own[0] == 0 && scr_pugilism_known() < 1)
+        return argument0;
+    // The game's own word for "no middle text".
+    if (argument0 == "N/A")
+        argument0 = "";
+    var _def = ds_map_find_value(data, "DEF");
+    if (is_undefined(_def))
+        _def = 0;
+    // The game's own sum: a third of the gloves' Protection; all of it as the item is now, damaged or not.
+    var _damage = string_replace(string_format((_own[0] + 0.33 * scr_real_lite(_def)) * DurDecrease, 1, 1), ".0", "");
+    var _line = "~lg~+" + _damage + "~/~ Damage";
+    if (_own[1] > 0)
+        _line += ", ~lg~+" + string(math_round(_own[1] * DurDecrease)) + "%~/~ Stun Chance";
+    if (_own[2] > 0)
+        _line += ", ~lg~+" + string(math_round(_own[2] * DurDecrease)) + "%~/~ Bleed Chance";
+    return argument0 + ((argument0 == "") ? "" : "\n\n") + "~w~Unarmed strikes:~/~ " + _line + ".";
+}
