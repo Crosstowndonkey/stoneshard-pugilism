@@ -1,6 +1,6 @@
 # Pugilism, a Stoneshard mod
 
-Fight with your bare hands. Pugilism adds a full skill tree for unarmed fighters to [Stoneshard](https://store.steampowered.com/app/625960/Stoneshard/): eleven skills, a trainer, two books, four fist weapons and a use for every bottle in the tavern.
+Fight with your bare hands. Pugilism adds a full skill tree for unarmed fighters to [Stoneshard](https://store.steampowered.com/app/625960/Stoneshard/): eleven skills, a trainer, two books, four fist weapons, and seven drinks that each do something different for a drunken boxer.
 
 **[Download the latest version](https://github.com/Crosstowndonkey/stoneshard-pugilism/releases/latest)** · [Install with ModShardLauncher](#install-with-modshardlauncher-msl) · [Install with StoneForge](#install-with-stoneforge) · [Discord](https://discord.gg/AabyFdsP5p) · [Website](https://donkeyworkgames.com)
 
@@ -20,7 +20,7 @@ Fight with your bare hands. Pugilism adds a full skill tree for unarmed fighters
 
 <img src="docs/ram.png" width="560" alt="Ram, the Osbrook drunkard, telling how he learned to fight">
 
-It works best with both hands empty. With a shield, torch or lantern you punch 25% weaker, and the skills marked * can't be used.
+It works best with both hands empty. With a shield, torch or lantern you punch 25% weaker, and the skills marked * can't be used. With any other weapon in hand, the tree does nothing.
 
 | Tier | Skill | What it does |
 |---|---|---|
@@ -31,7 +31,7 @@ It works best with both hands empty. With a shield, torch or lantern you punch 2
 | 2 | Hip Throw * | Throws the target to the tile behind you, then hits it. Not giants. |
 | 2 | Fighter's Guard | A stance with Dodge, Counter Chance and Control Resistance. It grows as you use the tree's skills. |
 | 2 | Body Work | Hitting the same body part again and again injures it faster. |
-| 2 | Drunken Boxing | Drink stops hurting your aim and Dodge, and helps your Rhythm. |
+| 2 | Drunken Boxing | Drink stops hurting your Accuracy and Dodge, and helps your Rhythm. Not when you're too drunk (Drunkenness IV). |
 | 3 | Haymaker | One huge blow that grows with every stack of Rhythm. |
 | 3 | Next Round * | Kills at full Rhythm give back Energy and shorten cooldowns. |
 | 3 | Iron Body | Less damage taken and more Pain Resistance. |
@@ -50,7 +50,9 @@ Anyone can use them, trained or not. The bonus is for punches, not kicks, and co
 | Knuckledusters | 3 | +4 Damage, +5% Stun Chance |
 | Spiked Gauntlets | 4 | +5 Damage, +15% Bleed Chance |
 
-Tailors sell the first two and smiths the other two, once the town likes you enough. General merchants can have any of them, and you can find them as loot.
+Tailors can have the first two and smiths the other two. General merchants can have any of them. The better ones only turn up once the town likes you enough. You can also find them as loot.
+
+Worn-out gloves give a smaller bonus, like the ones in the picture.
 
 Ordinary gloves show what they add to your punches too, once you know a Pugilism skill.
 </details>
@@ -58,7 +60,7 @@ Ordinary gloves show what they add to your punches too, once you know a Pugilism
 <details>
 <summary><b>Drinks, with Drunken Boxing</b></summary>
 
-These work while you're drunk and fighting unarmed. The last drink you had sets the effect, but Spirit stays whatever you drink after it.
+These work while you're drunk and fighting unarmed, up to Drunkenness III. Spirit works at IV too. The last drink you had sets the effect, but Spirit stays whatever you drink after it.
 
 | Drink | Effect | Experience |
 |---|---|---|
@@ -146,4 +148,4 @@ Email your idea to **[admin@donkeyworkgames.com](mailto:admin@donkeyworkgames.co
 
 ## License
 
-[MIT](LICENSE) for everything in this repository. This is an unofficial fan mod. Stoneshard belongs to Ink Stains Games, and none of the game's files are included here.
+[MIT](LICENSE) for the mod's code, pictures and sounds. This is an unofficial fan mod. Stoneshard belongs to Ink Stains Games, and so does the game's art in the screenshots. None of the game's files are included here.
