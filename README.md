@@ -2,11 +2,10 @@
 
 Fight with your bare hands. Pugilism adds a full skill tree for unarmed fighters to [Stoneshard](https://store.steampowered.com/app/625960/Stoneshard/): eleven skills, a trainer, two books, four fist weapons, and seven drinks that each do something different for a drunken boxer.
 
-**[Download the latest version](https://github.com/Crosstowndonkey/stoneshard-pugilism/releases/latest)** · [Install with ModShardLauncher](#install-with-modshardlauncher-msl) · [Install with StoneForge](#install-with-stoneforge) · [Discord](https://discord.gg/AabyFdsP5p) · [Website](https://donkeyworkgames.com)
+**[Download the latest version](https://github.com/Crosstowndonkey/stoneshard-pugilism/releases/latest)** · [Install with ModShardLauncher](#install-with-modshardlauncher-msl) · [Install with StoneForge](#install-with-stoneforge) · [How to start in the game](#how-to-start-in-the-game) · [Discord](https://discord.gg/AabyFdsP5p) · [Website](https://donkeyworkgames.com) · [Commissions](#want-a-mod-of-your-own)
 
 <p>
 <img src="docs/skill-tree.png" width="448" alt="The Pugilism skill tree in the abilities window">
-<img src="docs/haymaker.png" width="578" alt="The Haymaker skill's description">
 </p>
 
 ## What it adds
@@ -35,6 +34,8 @@ It works best with both hands empty. With a shield, torch or lantern you punch 2
 | 3 | Haymaker | One huge blow that grows with every stack of Rhythm. |
 | 3 | Next Round * | Kills at full Rhythm give back Energy and shorten cooldowns. |
 | 3 | Iron Body | Less damage taken and more Pain Resistance. |
+
+<img src="docs/haymaker.png" width="578" alt="The Haymaker skill's description">
 
 <details>
 <summary><b>Fist weapons</b></summary>
@@ -75,15 +76,29 @@ These work while you're drunk and fighting unarmed, up to Drunkenness III. Spiri
 When Spirit wears off you lose all your Energy and get a long hangover with no Rhythm and -25% Weapon Damage. Sleep helps, and so does the first Antitoxin.
 </details>
 
+## How to start in the game
+
+1. Go to **Ram**, the drunkard in Osbrook, with 250 crowns. No character starts with Pugilism, so he's the only way in.
+2. Choose **"Can you teach me something?"**, listen to his story, and pick the beginner lesson in Pugilism. He teaches Shields as well, so check which one you're paying for.
+3. Open your abilities window and choose **Pugilism** under Weaponry. Spend ability points there, as in any other tree.
+4. Put your weapon away and hit something.
+
+For the higher tiers you need the books. They open the way the game's other weapon trees do.
+
 ## Before you install
 
 - You need **Stoneshard 0.9.4.25 on Steam for Windows, on the modbranch**. In Steam, right-click Stoneshard > Properties > Betas and choose `modbranch`. The game then shows a version ending in `-vm`.
 - **Copy your saves.** Press Windows key + R, type `%LOCALAPPDATA%\StoneShard`, press Enter, and copy the folder `characters_v1` somewhere safe.
-- **Download one file** from the [latest release](https://github.com/Crosstowndonkey/stoneshard-pugilism/releases/latest). The same file works in both mod loaders:
+- **Playing with a ready-made `data.win`** that somebody gave you, with mods already in it? Installing Pugilism replaces that file, and its mods go with it. To keep them, you need their own `.sml` files, so you can add them all together.
+- **Download one file** from the [latest release](https://github.com/Crosstowndonkey/stoneshard-pugilism/releases/latest). Ignore the two "Source code" files that GitHub adds. The same file works in both mod loaders:
   - `Pugilism.sml` is the normal version.
   - `Pugilism-DONG-Kick.sml` is the same mod, but Mighty Kick is called Mighty DONG Kick, a community joke. Use one or the other, never both.
 
-Then follow the steps for **one** of the two loaders.
+Then follow the steps for **one** of the two loaders. If you already use one, stay with it. If you're new to modding, StoneForge has fewer steps, but Pugilism has been played much more with ModShardLauncher.
+
+Mods for both loaders run program code on your PC while they're being added, so only use mods you trust. All of this one's code is here to read.
+
+**Linux and Steam Deck:** the game with Pugilism in it runs through Proton, but both loaders are made for Windows, so I can't promise the steps below work there.
 
 ## Install with ModShardLauncher (MSL)
 
@@ -92,14 +107,14 @@ Then follow the steps for **one** of the two loaders.
 **If it's new to you** (about 10 minutes, once):
 
 1. Download `msl.zip` from [ModShardLauncher's releases](https://github.com/ModShardTeam/ModShardLauncher/releases) and extract it.
-2. Start `ModShardLauncher.exe` once and close it. It makes a folder called `Mods` next to itself. Put the `.sml` file in there. If the program closes straight away by itself, install Microsoft's [.NET Desktop Runtime 6.0 (x64)](https://dotnet.microsoft.com/download/dotnet/6.0) and try again.
+2. Start `ModShardLauncher.exe` once and close it. It makes a folder called `Mods` next to itself. Put the `.sml` file in there. If Windows shows a blue "Windows protected your PC" box and you downloaded the program from the link above, click More info > Run anyway. If the program closes straight away by itself, install Microsoft's [.NET Desktop Runtime 6.0 (x64)](https://dotnet.microsoft.com/download/dotnet/6.0) and try again.
 3. Close Stoneshard. In Steam, right-click Stoneshard > Manage > Browse local files. Rename `data.win` to `vanilla.win`. This is your normal game, so keep it. If Windows shows the file as just `data`, rename it to `vanilla`.
 4. Start `ModShardLauncher.exe`. Click the anvil on the left, then the folder button at the top left, and choose `vanilla.win`. It can look frozen for a while.
 5. Tick the box next to Pugilism.
 6. Click the save button and save in the Stoneshard folder as `data.win`. Type the full name, with `.win`.
 7. Close ModShardLauncher and start the game from Steam.
 
-**To update:** replace the file in `Mods`, then do steps 4 to 7 again. Always load `vanilla.win`, never the `data.win` that already has mods in it.
+**To update:** replace the file in `Mods`, then do steps 4 to 7 again. Always load `vanilla.win`, never the `data.win` that already has mods in it. After a Stoneshard update your old `vanilla.win` is out of date, so start again from step 3 with the new `data.win`.
 
 **To remove it:** delete `data.win` and rename `vanilla.win` back to `data.win`. Read [the note about saves](#removing-the-mod-and-your-saves) first.
 
