@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.1
+
+- Fist weapons you already had before 0.11.0 now get the new stats too. The game saves every item with its own numbers, so old Knuckledusters stayed at 5 Protection while new ones had 10. This includes pairs in your pack, in stashes and in shops. Their wear, enchantments and curses stay as they were.
+
 ## 0.11.0
 
 - New skill in tier 3: Donkey Kick, opened by Hip Throw. For two turns after a throw you can kick back the way the enemy came from.

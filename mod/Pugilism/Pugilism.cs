@@ -13,7 +13,7 @@ public class Pugilism : Mod
     public override string Author => "Crosstowndonkey";
     public override string ShortDesc => "A skill tree for fighting with your fists.";
     public override string Description => "Adds the Pugilism skill tree: fight bare-handed, build Rhythm with every blow and spend it.";
-    public override string Version => "0.11.0.0";
+    public override string Version => "0.11.1.0";
     public override string TargetVersion => "0.9.4.25";
 
     /// <summary>A new object like the game's own: drawn, awake and with the same shape setting.</summary>
@@ -114,7 +114,7 @@ public class Pugilism : Mod
             Sound(sound);
 
         // 2. Functions, in this order: MSL can only call one that has been added already.
-        foreach (string f in new[] { "need", "hands", "known", "bare", "right", "drunk", "steady", "spirit", "crash", "antitoxin", "behind", "gloves", "fist_item", "worn", "glove_text", "fists", "wd", "mule", "gain", "push", "aim", "recipes", "hit", "kick", "kick_text", "kick_kd", "brew", "brew_text", "menu", "tier", "lesson", "line", "shelf", "sound", "effect" })
+        foreach (string f in new[] { "need", "hands", "known", "bare", "right", "drunk", "steady", "spirit", "crash", "antitoxin", "behind", "gloves", "fist_item", "refit", "worn", "glove_text", "fists", "wd", "mule", "gain", "push", "aim", "recipes", "hit", "kick", "kick_text", "kick_kd", "brew", "brew_text", "menu", "tier", "lesson", "line", "shelf", "sound", "effect" })
             Msl.AddFunction(ModFiles.GetCode($"scr_pugilism_{f}.gml"), $"scr_pugilism_{f}");
 
         Tree();
@@ -1454,6 +1454,11 @@ ds_map_replace(data, ""CRT"", 2 * stage);");
         Msl.LoadAssemblyAsString("gml_Object_o_hoverWeapon_Other_20")
             .MatchFrom("pop.v.v other.middleText")
             .InsertAbove("call.i gml_Script_scr_pugilism_glove_text(argc=1)")
+            .Save();
+        // Every piece of gear names itself here, right after it is made, and after it comes back from a save: worn, in the pack, in a container or shop, or on the ground.
+        Msl.LoadAssemblyAsString("gml_Object_o_inv_slot_Other_17")
+            .MatchFrom("pop.v.v local._idName")
+            .InsertBelow("call.i gml_Script_scr_pugilism_refit(argc=0)\npopz.v")
             .Save();
         // A blow lands (the start of the function; not blocked, dodged or fumbled):
         Msl.LoadAssemblyAsString("gml_GlobalScript_scr_attack_result_hit")
