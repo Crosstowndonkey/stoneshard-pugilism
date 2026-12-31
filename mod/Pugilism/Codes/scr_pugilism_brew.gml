@@ -33,6 +33,9 @@ function scr_pugilism_brew()
         case o_inv_spirit:
             _brew = o_b_pugilism_brew_spirit;
             break;
+        case o_inv_donkeypunch:
+            _brew = o_b_pugilism_brew_donkey;
+            break;
     }
     if (_brew == -4)
         exit;

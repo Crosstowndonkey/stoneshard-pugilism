@@ -14,10 +14,12 @@ function scr_pugilism_glove_text(argument0)
         _def = 0;
     // The game's own sum: a third of the gloves' Protection; all of it as the item is now, damaged or not.
     var _damage = string_replace(string_format((_own[0] + 0.33 * scr_real_lite(_def)) * DurDecrease, 1, 1), ".0", "");
-    var _line = "~lg~+" + _damage + "~/~ Damage";
+    // In the language the game is set to: 1 = Russian, all others English.
+    var _russian = global.language == 1;
+    var _line = "~lg~+" + _damage + (_russian ? "~/~ к урону" : "~/~ Damage");
     if (_own[1] > 0)
-        _line += ", ~lg~+" + string(math_round(_own[1] * DurDecrease)) + "%~/~ Stun Chance";
+        _line += ", ~lg~+" + string(math_round(_own[1] * DurDecrease)) + (_russian ? "%~/~ к шансу оглушения" : "%~/~ Stun Chance");
     if (_own[2] > 0)
-        _line += ", ~lg~+" + string(math_round(_own[2] * DurDecrease)) + "%~/~ Bleed Chance";
-    return argument0 + ((argument0 == "") ? "" : "\n\n") + "~w~Unarmed strikes:~/~ " + _line + ".";
+        _line += ", ~lg~+" + string(math_round(_own[2] * DurDecrease)) + (_russian ? "%~/~ к шансу кровотечения" : "%~/~ Bleed Chance");
+    return argument0 + ((argument0 == "") ? "" : "\n\n") + (_russian ? "~w~Безоружные удары:~/~ " : "~w~Unarmed strikes:~/~ ") + _line + ".";
 }

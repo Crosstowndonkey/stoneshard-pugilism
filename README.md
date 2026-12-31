@@ -1,12 +1,14 @@
 # Pugilism, a Stoneshard mod
 
-Fight with your bare hands. Pugilism adds a full skill tree for unarmed fighters to [Stoneshard](https://store.steampowered.com/app/625960/Stoneshard/): eleven skills, a trainer, two books, four fist weapons, and seven drinks that each do something different for a drunken boxer.
+Fight with your bare hands. Pugilism adds a full skill tree for unarmed fighters to [Stoneshard](https://store.steampowered.com/app/625960/Stoneshard/): twelve skills, a trainer, two books, four fist weapons, and eight drinks that each do something different for a drunken boxer.
 
-**[Download the latest version](https://github.com/Crosstowndonkey/stoneshard-pugilism/releases/latest)** · [Install with ModShardLauncher](#install-with-modshardlauncher-msl) · [Install with StoneForge](#install-with-stoneforge) · [How to start in the game](#how-to-start-in-the-game) · [Discord](https://discord.gg/AabyFdsP5p) · [Website](https://donkeyworkgames.com) · [Commissions](#want-a-mod-of-your-own)
+**[Download the latest version](https://github.com/Crosstowndonkey/stoneshard-pugilism/releases/latest)** · [Install with ModShardLauncher](#install-with-modshardlauncher-msl) · [Install with StoneForge](#install-with-stoneforge) · [How to start in the game](#how-to-start-in-the-game) · [Wiki](https://github.com/Crosstowndonkey/stoneshard-pugilism/wiki) · [Discord](https://discord.gg/AabyFdsP5p) · [Website](https://donkeyworkgames.com) · [Commissions](#want-a-mod-of-your-own)
 
 <p>
 <img src="docs/skill-tree.png" width="448" alt="The Pugilism skill tree in the abilities window">
 </p>
+
+The [wiki](https://github.com/Crosstowndonkey/stoneshard-pugilism/wiki) has every number: costs, cooldowns, formulas, prices and where to find things.
 
 ## What it adds
 
@@ -26,11 +28,12 @@ It works best with both hands empty. With a shield, torch or lantern you punch 2
 | 1 | One-Two * | Two quick strikes. If both do damage, it's ready again sooner. |
 | 1 | Gut Punch | A body blow that drains Energy and makes the target fumble. |
 | 1 | Slip and Counter * | More Dodge. Attacks that miss you raise your Counter Chance, and your counters hit harder. |
-| 1 | Hard Knuckles | Armor Penetration and Armor Damage. Better gloves give more. |
-| 2 | Hip Throw * | Throws the target to the tile behind you, then hits it. Not giants. |
+| 1 | Hard Knuckles | Armor Penetration and Armor Damage: better gloves give more. Also protects your arms, more with every second Pugilism skill. |
+| 2 | Hip Throw * | Throws the target to the tile behind you, then hits it. Giants and things fixed in place can't be thrown. |
 | 2 | Fighter's Guard | A stance with Dodge, Counter Chance and Control Resistance. It grows as you use the tree's skills. |
 | 2 | Body Work | Hitting the same body part again and again injures it faster. |
 | 2 | Drunken Boxing | Drink stops hurting your Accuracy and Dodge, and helps your Rhythm. Not when you're too drunk (Drunkenness IV). |
+| 3 | Donkey Kick * | For two turns after Hip Throw: a hard kick back the way the enemy came from, up to 2 tiles away. Knocks back 2 tiles and builds extra Rhythm. |
 | 3 | Haymaker | One huge blow that grows with every stack of Rhythm. |
 | 3 | Next Round * | Kills at full Rhythm give back Energy and shorten cooldowns. |
 | 3 | Iron Body | Less damage taken and more Pain Resistance. |
@@ -40,20 +43,20 @@ It works best with both hands empty. With a shield, torch or lantern you punch 2
 <details>
 <summary><b>Fist weapons</b></summary>
 
-<img src="docs/fist-weapon.png" width="476" alt="Spiked Gauntlets with their unarmed damage">
+<img src="docs/fist-weapon.png" width="475" alt="Knuckledusters with their unarmed damage">
 
 Anyone can use them, trained or not. The bonus is for punches, not kicks, and comes on top of what gloves give for their Protection.
 
 | Weapon | Tier | Bonus to punches |
 |---|---|---|
-| Studded Hand Wraps | 1 | +2 Damage |
-| Cestus | 2 | +3 Damage |
-| Knuckledusters | 3 | +4 Damage, +5% Stun Chance |
-| Spiked Gauntlets | 4 | +5 Damage, +15% Bleed Chance |
+| Studded Hand Wraps | 1 | +1 Damage |
+| Cestus | 2 | +4 Damage |
+| Knuckledusters | 3 | +6 Damage, +5% Stun Chance |
+| Spiked Gauntlets | 4 | +7 Damage, +15% Bleed Chance |
 
 Tailors can have the first two and smiths the other two. General merchants can have any of them. The better ones only turn up once the town likes you enough. You can also find them as loot.
 
-Worn-out gloves give a smaller bonus, like the ones in the picture.
+The number in the tooltip counts the bonus and the Protection together. Worn-out gloves give less.
 
 Ordinary gloves show what they add to your punches too, once you know a Pugilism skill.
 </details>
@@ -66,12 +69,15 @@ These work while you're drunk and fighting unarmed, up to Drunkenness III. Spiri
 | Drink | Effect | Experience |
 |---|---|---|
 | Dark Ale | Abilities cost 15% less Energy | +5% |
-| Mead | +25% Knockback and Control Resistance | +5% |
+| Mead | +25% Move and Control Resistance | +5% |
 | Mannshire Fortified | +10% Counter Chance, and counters that land give extra Rhythm | +10% |
 | Brynn Vermouth | +10% Crit Chance, and unarmed crits can daze | +10% |
 | Elven Ice Wine | +8% Dodge, and no fumbling from drink | +15% |
 | Brandy | Unarmed hits that land heal 1% of your Max Health | +15% |
+| Mule Punch | Kicks get +40% Weapon Damage, knock enemies back 1 tile further, and come back 2 turns sooner. Knocking an enemy into something gives extra Rhythm | +15% |
 | Spirit | +50% Weapon Damage and a lot of Rhythm, then a heavy price | +5% |
+
+Mule Punch is the mod's own drink. You can't buy it, but anyone who knows Drunken Boxing can make it with a crafting kit or at a workbench: one Mannshire Fortified, Brynn Vermouth or Brandy, two fruits, and one bunch of berries or grapes.
 
 When Spirit wears off you lose all your Energy and get a long hangover with no Rhythm and -25% Weapon Damage. Sleep helps, and so does the first Antitoxin.
 </details>
@@ -83,7 +89,7 @@ When Spirit wears off you lose all your Energy and get a long hangover with no R
 3. Open your abilities window and choose **Pugilism** under Weaponry. Spend ability points there, as in any other tree.
 4. Put your weapon away and hit something.
 
-For the higher tiers you need the books. They open the way the game's other weapon trees do.
+The higher tiers open as you grow, as in the game's other weapon trees, or sooner with the books.
 
 ## Before you install
 
@@ -92,7 +98,7 @@ For the higher tiers you need the books. They open the way the game's other weap
 - **Playing with a ready-made `data.win`** that somebody gave you, with mods already in it? Installing Pugilism replaces that file, and its mods go with it. To keep them, you need their own `.sml` files, so you can add them all together.
 - **Download one file** from the [latest release](https://github.com/Crosstowndonkey/stoneshard-pugilism/releases/latest). Ignore the two "Source code" files that GitHub adds. The same file works in both mod loaders:
   - `Pugilism.sml` is the normal version.
-  - `Pugilism-DONG-Kick.sml` is the same mod, but Mighty Kick is called Mighty DONG Kick, a community joke. Use one or the other, never both.
+  - `Pugilism-DONG-Kick.sml` is the same mod, but Mighty Kick is called Mighty DONG Kick, a community joke, and Mule Punch is called Donkey Punch. Use one or the other, never both.
 
 Then follow the steps for **one** of the two loaders. If you already use one, stay with it. If you're new to modding, StoneForge has fewer steps, but Pugilism has been played much more with ModShardLauncher.
 
@@ -140,7 +146,7 @@ A Stoneshard update can switch your mods off. Wait for a version of Pugilism mad
 
 ## Works with other mods
 
-Tested with UI+ 2.3.1, loaded before or after it. Other mods that change unarmed combat or the same tooltips may clash. The mod's text is in English in every game language.
+Tested with UI+ 2.3.1, loaded before or after it. Other mods that change unarmed combat or the same tooltips may clash. The mod's text is in Russian when the game is set to Russian, and in English in every other language.
 
 ## Questions and bugs
 
@@ -156,6 +162,10 @@ Come and chat on the [Donkeywork Games Discord](https://discord.gg/AabyFdsP5p), 
 - **Websites**, built and put online
 
 Email your idea to **[admin@donkeyworkgames.com](mailto:admin@donkeyworkgames.com)** or ask on [Discord](https://discord.gg/AabyFdsP5p). See more of my work at **[donkeyworkgames.com](https://donkeyworkgames.com)**, including my own game, [Coin & Contract: Brackenmarch](https://crosstowndonkey.itch.io/brackenmarch).
+
+## Credits
+
+- Russian translation: xenofite
 
 ## Building it yourself
 

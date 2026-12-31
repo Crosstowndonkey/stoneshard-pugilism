@@ -10,7 +10,7 @@ function scr_pugilism_kick_text(argument0)
     var _rhythm = 0;
     with (o_b_pugilism_rhythm)
         _rhythm = stage;
-    ds_map_replace(data, "Damage", ds_map_find_value(data, "Damage") * owner.Weapon_Damage / 100);
+    ds_map_replace(data, "Damage", ds_map_find_value(data, "Damage") * (owner.Weapon_Damage + (scr_pugilism_mule() ? 40 : 0)) / 100);
     ds_map_replace(data, "Hit_Chance", ds_map_find_value(data, "Hit_Chance") + 2 * _rhythm);
     ds_map_replace(data, argument0, ds_map_find_value(data, argument0) + 2 * _rhythm);
 }

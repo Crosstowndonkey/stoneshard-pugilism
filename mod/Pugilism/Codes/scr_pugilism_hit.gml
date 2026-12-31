@@ -34,21 +34,8 @@ function scr_pugilism_hit(argument0, argument1)
         with (o_b_pugilism_brew_brandy)
             scr_restore_hp(other.id, max(1, math_round(other.max_hp * 0.01)), "~w~" + string(name) + "~/~");
     }
-    // After spirit there is no Rhythm until the hangover is over.
-    if (instance_exists(o_b_pugilism_crash))
-        exit;
-    var _rhythm = -4;
-    with (o_b_pugilism_rhythm)
-        _rhythm = id;
-    if (_rhythm == -4)
-        scr_effect_create(o_b_pugilism_rhythm, -1, o_player, o_player, _gain);
-    else
-    {
-        with (_rhythm)
-        {
-            stage = min(stage + _gain, max_stage);
-            struck = true;
-            event_user(5);
-        }
-    }
+    // Donkey Kick counts for one more.
+    if (last_skill == o_skill_pugilism_donkey_kick)
+        _gain += 1;
+    scr_pugilism_gain(_gain);
 }
