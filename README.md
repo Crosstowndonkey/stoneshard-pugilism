@@ -5,8 +5,8 @@ Fight with your bare hands. Pugilism adds a full skill tree for unarmed fighters
 **[Download the latest version](https://github.com/Crosstowndonkey/stoneshard-pugilism/releases/latest)** · [Install with ModShardLauncher](#install-with-modshardlauncher-msl) · [Install with StoneForge](#install-with-stoneforge) · [Discord](https://discord.gg/AabyFdsP5p) · [Website](https://donkeyworkgames.com)
 
 <p>
-<img src="docs/skill-tree.png" width="400" alt="The Pugilism skill tree in the abilities window">
-<img src="docs/haymaker.png" width="400" alt="The Haymaker skill's description">
+<img src="docs/skill-tree.png" width="448" alt="The Pugilism skill tree in the abilities window">
+<img src="docs/haymaker.png" width="578" alt="The Haymaker skill's description">
 </p>
 
 ## What it adds
@@ -18,7 +18,7 @@ Fight with your bare hands. Pugilism adds a full skill tree for unarmed fighters
 - **Fist weapons** you wear as gloves, so both hands stay empty.
 - **Magic fists.** Seal of Power works on punches and kicks.
 
-<img src="docs/ram.png" width="560" alt="Ram, the Osbrook drunkard, telling how he learned to fight">
+<img src="docs/ram.png" width="1070" alt="Ram, the Osbrook drunkard, telling how he learned to fight">
 
 It works best with both hands empty. With a shield, torch or lantern you punch 25% weaker, and the skills marked * can't be used. With any other weapon in hand, the tree does nothing.
 
@@ -39,7 +39,7 @@ It works best with both hands empty. With a shield, torch or lantern you punch 2
 <details>
 <summary><b>Fist weapons</b></summary>
 
-<img src="docs/fist-weapon.png" width="400" alt="Spiked Gauntlets with their unarmed damage">
+<img src="docs/fist-weapon.png" width="476" alt="Spiked Gauntlets with their unarmed damage">
 
 Anyone can use them, trained or not. The bonus is for punches, not kicks, and comes on top of what gloves give for their Protection.
 
