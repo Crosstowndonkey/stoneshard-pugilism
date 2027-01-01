@@ -27,13 +27,13 @@ It works best with both hands empty. With a shield, torch or lantern you punch 2
 |---|---|---|
 | 1 | One-Two * | Two quick strikes. If both do damage, it's ready again sooner. |
 | 1 | Gut Punch | A body blow that drains Energy and makes the target fumble. |
-| 1 | Slip and Counter * | More Dodge. Attacks that miss you raise your Counter Chance, and your counters hit harder. |
+| 1 | Slip and Counter * | More Dodge. Attacks you dodge or that are fumbled raise your Counter Chance, and your counters hit harder. |
 | 1 | Hard Knuckles | Armor Penetration and Armor Damage: better gloves give more. Also protects your arms, more with every second Pugilism skill. |
 | 2 | Hip Throw * | Throws the target to the tile behind you, then hits it. Giants and things fixed in place can't be thrown. |
 | 2 | Fighter's Guard | A stance with Dodge, Counter Chance and Control Resistance. It grows as you use the tree's skills. |
 | 2 | Body Work | Hitting the same body part again and again injures it faster. |
 | 2 | Drunken Boxing | Drink stops hurting your Accuracy and Dodge, and helps your Rhythm. Not when you're too drunk (Drunkenness IV). |
-| 3 | Donkey Kick * | For two turns after Hip Throw: a hard kick back the way the enemy came from, up to 2 tiles away. Knocks back 2 tiles and builds extra Rhythm. |
+| 3 | Donkey Kick * | For two turns after Hip Throw: a hard kick at one enemy on the side the thrown one came from, three tiles wide and up to 2 tiles away. Knocks back 2 tiles and builds extra Rhythm. |
 | 3 | Haymaker | One huge blow that grows with every stack of Rhythm. |
 | 3 | Next Round * | Kills at full Rhythm give back Energy and shorten cooldowns. |
 | 3 | Iron Body | Less damage taken and more Pain Resistance. |
@@ -50,9 +50,9 @@ Anyone can use them, trained or not. The bonus is for punches, not kicks, and co
 | Weapon | Tier | Bonus to punches |
 |---|---|---|
 | Studded Hand Wraps | 1 | +1 Damage |
-| Cestus | 2 | +4 Damage |
-| Knuckledusters | 3 | +6 Damage, +5% Stun Chance |
-| Spiked Gauntlets | 4 | +7 Damage, +15% Bleed Chance |
+| Cestus | 2 | +3 Damage |
+| Knuckledusters | 3 | +5 Damage, +5% Stun Chance |
+| Spiked Gauntlets | 4 | +6 Damage, +15% Bleed Chance |
 
 Tailors can have the first two and smiths the other two. General merchants can have any of them. The better ones only turn up once the town likes you enough. You can also find them as loot.
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.2
+
+- Donkey Kick is easier to aim. It now reaches an area three tiles wide and two deep on the side the thrown enemy came from. Before, the target had to stand exactly in line. It still hits one enemy, and you still step in first when they are 2 tiles away.
+- Slip and Counter: only strikes you dodge and strikes the enemy fumbles give Counter Chance now. Strikes that simply miss no longer do.
+- Fist weapons are a little weaker, because they were better than ordinary gloves in almost every fight. Cestus add 3 damage to punches (was 4), Knuckledusters 5 (was 6), Spiked Gauntlets 6 (was 7). Knuckledusters have 9 Protection (was 10) and Spiked Gauntlets 12 (was 13). Pairs you already have change too. Hand Wraps stay as they were.
+
 ## 0.11.1
 
 - Fist weapons you already had before 0.11.0 now get the new stats too. The game saves every item with its own numbers, so old Knuckledusters stayed at 5 Protection while new ones had 10. This includes pairs in your pack, in stashes and in shops. Their wear, enchantments and curses stay as they were.

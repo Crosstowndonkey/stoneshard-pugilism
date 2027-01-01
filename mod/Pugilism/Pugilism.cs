@@ -13,7 +13,7 @@ public class Pugilism : Mod
     public override string Author => "Crosstowndonkey";
     public override string ShortDesc => "A skill tree for fighting with your fists.";
     public override string Description => "Adds the Pugilism skill tree: fight bare-handed, build Rhythm with every blow and spend it.";
-    public override string Version => "0.11.1.0";
+    public override string Version => "0.11.2.0";
     public override string TargetVersion => "0.9.4.25";
 
     /// <summary>A new object like the game's own: drawn, awake and with the same shape setting.</summary>
@@ -114,7 +114,7 @@ public class Pugilism : Mod
             Sound(sound);
 
         // 2. Functions, in this order: MSL can only call one that has been added already.
-        foreach (string f in new[] { "need", "hands", "known", "bare", "right", "drunk", "steady", "spirit", "crash", "antitoxin", "behind", "gloves", "fist_item", "refit", "worn", "glove_text", "fists", "wd", "mule", "gain", "push", "aim", "recipes", "hit", "kick", "kick_text", "kick_kd", "brew", "brew_text", "menu", "tier", "lesson", "line", "shelf", "sound", "effect" })
+        foreach (string f in new[] { "need", "hands", "known", "bare", "right", "drunk", "steady", "spirit", "crash", "antitoxin", "behind", "gloves", "fist_item", "refit", "worn", "glove_text", "fists", "wd", "mule", "gain", "push", "aim", "recipes", "hit", "evaded", "kick", "kick_text", "kick_kd", "brew", "brew_text", "menu", "tier", "lesson", "line", "shelf", "sound", "effect" })
             Msl.AddFunction(ModFiles.GetCode($"scr_pugilism_{f}.gml"), $"scr_pugilism_{f}");
 
         Tree();
@@ -436,10 +436,13 @@ if (instance_exists(owner))
         ds_map_add(data, ""EVS"", _dodge);
 }
 event_inherited();");
-        // The player was attacked: a miss or dodge (""miss"") or any fumbled strike (""fumble"") readies the counter, as with the staff skill Now or Never.
+        // The player was attacked: a dodge, full (""miss"", and the attacker's note says it was no plain miss) or partial (""fumble""), or any fumbled strike readies the counter.
         On("o_pass_skill_pugilism_slip", EventType.Other, 14, @"
 event_inherited();
-if ((attack_result == ""miss"" || attack_result == ""fumble"") && scr_pugilism_hands() == 2)
+var _slipped = attack_result == ""fumble"";
+if (attack_result == ""miss"" && instance_exists(attacker))
+    _slipped = variable_instance_exists(attacker, ""pugilism_evaded"") && attacker.pugilism_evaded;
+if (_slipped && scr_pugilism_hands() == 2)
     scr_temp_effect_update(object_index, owner, ""CTA"", 12, 4, 3);");
         // The player is about to strike: is it a counter?
         On("o_pass_skill_pugilism_slip", EventType.Other, 20, @"
@@ -1297,7 +1300,7 @@ ds_map_replace(data, ""CRT"", 2 * stage);");
             "Delivers an unarmed strike to the torso with ~lg~+/*Weapon_Damage*/%~/~ Weapon Damage."
             + "##If the strike deals damage, the target loses ~r~/*Energy*/%~/~ of its Max Energy and receives ~r~+/*FMB*/%~/~ Fumble Chance for ~w~3~/~ turns.");
         SkillText("Pugilism_Slip", "Slip and Counter",
-            "Grants ~lg~+/*EVS*/%~/~ Dodge Chance.##Each missed, dodged, or fumbled enemy strike grants ~lg~+12%~/~ Counter Chance for ~w~4~/~ turns.##The effect stacks up to ~w~3~/~ times."
+            "Grants ~lg~+/*EVS*/%~/~ Dodge Chance.##Each dodged or fumbled enemy strike grants ~lg~+12%~/~ Counter Chance for ~w~4~/~ turns.##The effect stacks up to ~w~3~/~ times."
             + "##Unarmed counterattacks gain ~lg~+25%~/~ Weapon Damage.");
         SkillText("Pugilism_Knuckles", "Hard Knuckles",
             "Grants unarmed strikes ~lg~+/*AP*/%~/~ Armor Penetration and ~lg~+/*AD*/%~/~ Armor Damage.##Both bonuses depend on the equipped ~w~gloves'~/~ Protection."
@@ -1307,7 +1310,7 @@ ds_map_replace(data, ""CRT"", 2 * stage);");
             + "##Then delivers an unarmed strike with ~lg~+/*Weapon_Damage*/%~/~ Weapon Damage.##If the target was ~w~thrown~/~, grants the strike ~lg~+/*Stagger_Chance*/%~/~ Stagger Chance."
             + "##The skill can't throw giant or stationary targets.");
         SkillText("Pugilism_Donkey_Kick", "Donkey Kick",
-            "Can only be used for ~w~2~/~ turns after ~w~Hip Throw~/~ throws a target, and only in the direction the target was thrown from."
+            "Can only be used for ~w~2~/~ turns after ~w~Hip Throw~/~ throws a target, and only on the three tiles on the side the target was thrown from, or the three beyond them."
             + "##Performs a ~w~charge~/~ towards the target, then deals ~w~/*Damage*/ Crushing Damage~/~ with ~w~/*Hit_Chance*/%~/~ Accuracy, ~w~/*Armor_Piercing*/%~/~ Armor Penetration, ~w~/*CRT*/%~/~ Crit Chance, and ~w~/*Knockback_Chance*/%~/~ chance to ~w~knock~/~ the target ~w~2~/~ tiles back."
             + "##The damage dealt depends on the equipped ~w~boots'~/~ Protection."
             + "##Hitting the target grants an extra stack of ~lg~\"Rhythm\"~/~.");
@@ -1351,7 +1354,7 @@ ds_map_replace(data, ""CRT"", 2 * stage);");
         EffectText("o_b_pugilism_brew_elven", "Grace of the Elves",
             "Removes the Fumble Chance penalty of ~r~Drunkenness~/~.##Lasts while ~r~Drunk~/~. Works while fighting unarmed.");
         EffectText("o_b_pugilism_opening", "Donkey Kick Ready",
-            "~lg~Donkey Kick~/~ can be used in the direction the last target was thrown from.");
+            "~lg~Donkey Kick~/~ can be used towards the side the last target was thrown from.");
         EffectText("o_b_pugilism_brew_donkey", "Kicks Like a Mule",
             "Kicks gain ~lg~+40%~/~ Weapon Damage, knock enemies back ~lg~1~/~ tile further, and their cooldowns are ~lg~2~/~ turns shorter. Knocking an enemy into something grants an extra stack of ~lg~\"Rhythm\"~/~.##Lasts while ~r~Drunk~/~. Works while fighting unarmed.");
         EffectText("o_b_pugilism_brew_brandy", "Doctor's Orders",
@@ -1464,6 +1467,11 @@ ds_map_replace(data, ""CRT"", 2 * stage);");
         Msl.LoadAssemblyAsString("gml_GlobalScript_scr_attack_result_hit")
             .MatchFrom("> gml_Script_scr_attack_result_hit ")
             .InsertBelow("push.v arg.argument6\npush.v arg.argument0\ncall.i gml_Script_scr_pugilism_hit(argc=2)\npopz.v")
+            .Save();
+        // Dodged or simply missed? The game's last argument here knows, but only its log hears of it.
+        Msl.LoadAssemblyAsString("gml_GlobalScript_scr_attack_result_dodge")
+            .MatchFrom("> gml_Script_scr_attack_result_dodge ")
+            .InsertBelow("push.v arg.argument6\ncall.i gml_Script_scr_pugilism_evaded(argc=1)\npopz.v")
             .Save();
         // Ram's lesson: what he teaches, the choice in his list, and what he says.
         Msl.LoadAssemblyAsString("gml_Object_o_npc_drunkard_osbrook_Create_0")
@@ -1621,9 +1629,9 @@ scr_pugilism_brew();");
         FistWeapon("Cestus", "Tied Gloves", "Leather straps weighted with bronze plates. They were made for prize fights, and banned from most of them.",
             ("Tier", "2"), ("id", "arms34"), ("class", "Light"), ("Mat", "leather"), ("Price", "350"), ("Markup", "1"), ("MaxDuration", "70"), ("DEF", "2"), ("Armor_Damage", "10"), ("Bleeding_Resistance", "8"), ("Physical_Resistance", "6"), ("fragment_leather01", "2"));
         FistWeapon("Knuckledusters", "Work Gloves", "Iron bars shaped to the fist. Easy to hide and easy to explain away, until somebody gets hit.",
-            ("Tier", "3"), ("id", "arms35"), ("class", "Medium"), ("Mat", "metal"), ("Price", "1100"), ("Markup", "1"), ("MaxDuration", "150"), ("DEF", "10"), ("FMB", "2"), ("MP", "-2"), ("Bleeding_Resistance", "18"), ("Physical_Resistance", "12"), ("fragment_metal01", "1"));
+            ("Tier", "3"), ("id", "arms35"), ("class", "Medium"), ("Mat", "metal"), ("Price", "1100"), ("Markup", "1"), ("MaxDuration", "150"), ("DEF", "9"), ("FMB", "2"), ("MP", "-2"), ("Bleeding_Resistance", "18"), ("Physical_Resistance", "12"), ("fragment_metal01", "1"));
         FistWeapon("Spiked Gauntlets", "Plate Gloves", "Plate gauntlets with spikes over the knuckles. The wearer should not scratch their nose.",
-            ("Tier", "4"), ("id", "arms36"), ("class", "Heavy"), ("Mat", "metal"), ("Price", "3200"), ("Markup", "1"), ("MaxDuration", "260"), ("DEF", "13"), ("FMB", "3"), ("MP", "-16"), ("MP_Restoration", "-4"), ("Abilities_Energy_Cost", "5"), ("Bleeding_Resistance", "27"), ("Physical_Resistance", "22"), ("fragment_metal01", "3"), ("fragment_metal02", "1"));
+            ("Tier", "4"), ("id", "arms36"), ("class", "Heavy"), ("Mat", "metal"), ("Price", "3200"), ("Markup", "1"), ("MaxDuration", "260"), ("DEF", "12"), ("FMB", "3"), ("MP", "-16"), ("MP_Restoration", "-4"), ("Abilities_Energy_Cost", "5"), ("Bleeding_Resistance", "27"), ("Physical_Resistance", "22"), ("fragment_metal01", "3"), ("fragment_metal02", "1"));
     }
 
     /// <summary>One fist weapon: its row, its texts (English in every language, like the rest of the mod) and its pictures. Worn, on the ground and on a body it looks like the game's own gloves "like".</summary>

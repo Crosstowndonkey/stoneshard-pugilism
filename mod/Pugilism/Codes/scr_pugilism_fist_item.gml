@@ -8,11 +8,11 @@ function scr_pugilism_fist_item(argument0)
         case "Studded Hand Wraps":
             return [1, 0, 0];
         case "Cestus":
-            return [4, 0, 0];
+            return [3, 0, 0];
         case "Knuckledusters":
-            return [6, 5, 0];
+            return [5, 5, 0];
         case "Spiked Gauntlets":
-            return [7, 0, 15];
+            return [6, 0, 15];
     }
     return [0, 0, 0];
 }
